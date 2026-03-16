@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Our Work — WebStarzer</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.work-hero {
+  padding:160px 0 100px; position:relative; overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.work-hero-bg { position:absolute; inset:0; }
+.work-hero-orb1 { width:600px;height:600px;background:var(--lime);top:-200px;right:-150px; }
+.work-hero-orb2 { width:400px;height:400px;background:var(--purple);bottom:-150px;left:-100px; }
+
+/* Case Study Cards */
+.cases { display:flex; flex-direction:column; gap:0; }
+
+.case-card {
+  position:relative;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  cursor:pointer;
+  transition:background 0.4s;
+}
+.case-card:hover { background:var(--bg1); }
+.case-card-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:0; min-height:620px;
+}
+.case-card:nth-child(even) .case-card-inner { direction:rtl; }
+.case-card:nth-child(even) .case-info { direction:ltr; }
+.case-card:nth-child(even) .case-visual { direction:ltr; }
+
+/* Visual side */
+.case-visual {
+  position:relative; overflow:hidden;
+  background:var(--bg2);
+}
+.case-visual-inner {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.case-visual-bg {
+  position:absolute; inset:0;
+  transition:transform 0.6s ease;
+}
+.case-card:hover .case-visual-bg { transform:scale(1.04); }
+
+/* Info side */
+.case-info {
+  padding:72px 64px;
+  display:flex; flex-direction:column; justify-content:center;
+  border-left:1px solid var(--border);
+}
+.case-card:nth-child(even) .case-info { border-left:none; border-right:1px solid var(--border); }
+.case-number {
+  font-family:var(--font-d);
+  font-size:11px; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; color:var(--text3); margin-bottom:28px;
+}
+.case-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.case-title {
+  font-family:var(--font-d); font-weight:800;
+  font-size:clamp(34px,3.5vw,52px);
+  line-height:1.02; letter-spacing:-2px;
+  color:white; margin-bottom:20px;
+}
+.case-title span { color:var(--lime); }
+.case-desc { font-size:16px; color:var(--text2); line-height:1.8; margin-bottom:36px; font-weight:300; max-width:440px; }
+
+/* Metrics */
+.case-metrics { display:flex; gap:36px; margin-bottom:44px; }
+.metric { }
+.metric-val {
+  font-family:var(--font-d); font-size:36px; font-weight:800;
+  line-height:1; color:var(--lime);
+}
+.metric-label { font-size:12px; color:var(--text3); letter-spacing:0.5px; margin-top:4px; }
+
+/* Highlights */
+.case-highlights { display:flex; flex-direction:column; gap:12px; margin-bottom:40px; }
+.case-hl {
+  display:flex; align-items:center; gap:10px;
+  font-size:13.5px; color:var(--text2);
+}
+.hl-dot { width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0; }
+
+/* Hover reveal arrow */
+.case-arrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font-d); font-size:13px; font-weight:700;
+  color:var(--lime); letter-spacing:1px;
+  transform:translateX(-8px); transition:transform 0.3s;
+}
+.case-card:hover .case-arrow { transform:translateX(0); }
+
+/* ── PROJECT 1: NovaPay ── */
+.novapay-bg {
+  background:linear-gradient(135deg,#040d1a 0%,#071628 50%,#0a2040 100%);
+}
+.novapay-visual {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:24px;
+  padding:40px;
+}
+/* Fake dashboard UI */
+.fake-dashboard {
+  width:100%; max-width:380px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px; overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+}
+.fd-topbar {
+  padding:12px 16px;
+  background:rgba(255,255,255,0.03);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex; align-items:center; gap:10px;
+}
+.fd-dots { display:flex; gap:5px; }
+.fd-dot { width:10px;height:10px;border-radius:50%; }
+.fd-title { font-size:12px; color:rgba(255,255,255,0.35); margin-left:6px; font-family:var(--font-d); }
+.fd-body { padding:20px; }
+.fd-stat-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; }
+.fd-stat {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px; padding:12px;
+}
+.fd-stat-val { font-family:var(--font-d); font-size:18px; font-weight:700; color:white; }
+.fd-stat-val.lime { color:#c9f53b; }
+.fd-stat-lbl { font-size:9px; color:rgba(255,255,255,0.3); margin-top:2px; letter-spacing:0.5px; }
+.fd-chart { background:rgba(255,255,255,0.02);border-radius:10px;padding:12px;height:80px;position:relative;overflow:hidden; }
+.fd-chart-bars { display:flex;align-items:flex-end;gap:4px;height:100%; }
+.fd-bar { flex:1;border-radius:4px 4px 0 0;background:rgba(91,140,247,0.4);transition:height 0.3s; }
+.fd-bar.active { background:#c9f53b; }
+.fd-ai-chip {
+  margin-top:12px; background:rgba(201,245,59,0.08); border:1px solid rgba(201,245,59,0.2);
+  border-radius:8px; padding:8px 12px; display:flex;align-items:center;gap:8px;
+}
+.fd-ai-dot { width:6px;height:6px;border-radius:50%;background:#c9f53b;animation:blink 1.5s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.fd-ai-text { font-size:11px; color:rgba(201,245,59,0.8); font-weight:600; }
+
+/* ── PROJECT 2: Synthia CRM ── */
+.synthia-bg {
+  background:linear-gradient(135deg,#0a0414 0%,#120820 50%,#1a0a30 100%);
+}
+.synthia-visual {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  padding:40px;
+}
+.fake-crm {
+  width:100%; max-width:380px;
+  background:rgba(157,122,247,0.04); border:1px solid rgba(157,122,247,0.12);
+  border-radius:16px; overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+}
+.crm-top {
+  padding:14px 18px; border-bottom:1px solid rgba(157,122,247,0.1);
+  display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.2);
+}
+.crm-icon { font-size:16px; }
+.crm-name { font-family:var(--font-d);font-size:13px;font-weight:700;color:white; }
+.crm-status { margin-left:auto;font-size:10px;color:#9d7af7;background:rgba(157,122,247,0.12);border:1px solid rgba(157,122,247,0.2);padding:2px 8px;border-radius:100px;font-weight:700; }
+.crm-leads { padding:14px 18px; }
+.crm-lead {
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px; border-radius:8px; margin-bottom:6px;
+  background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04);
+  transition:background 0.2s;
+}
+.crm-av { width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0; }
+.crm-lname { font-size:12px;font-weight:600;color:white; }
+.crm-lsub { font-size:10px;color:rgba(255,255,255,0.3);margin-top:1px; }
+.crm-tag { margin-left:auto;font-size:9px;padding:2px 7px;border-radius:100px;font-weight:700;letter-spacing:0.5px; }
+.crm-tag.hot { background:rgba(248,113,113,0.15);color:#f87171;border:1px solid rgba(248,113,113,0.2); }
+.crm-tag.warm { background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.2); }
+.crm-tag.auto { background:rgba(157,122,247,0.15);color:#9d7af7;border:1px solid rgba(157,122,247,0.25); }
+.crm-ai-box {
+  margin:12px 18px 16px;background:rgba(157,122,247,0.07);border:1px solid rgba(157,122,247,0.15);
+  border-radius:10px;padding:12px;
+}
+.crm-ai-hd { display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#9d7af7;margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase; }
+.crm-ai-hd span { font-size:14px; }
+.crm-ai-msg { font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6; }
+.crm-ai-msg b { color:rgba(255,255,255,0.8); }
+
+/* Tech stack used */
+.case-tech { display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border); }
+.ct-pill { font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid var(--border2);color:var(--text3);font-weight:500; }
+
+/* Result glow badge */
+.result-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(201,245,59,0.07); border:1px solid rgba(201,245,59,0.2);
+  border-radius:10px; padding:12px 16px; margin-bottom:32px;
+}
+.rb-icon { font-size:18px; }
+.rb-text { font-size:13px; font-weight:600; color:rgba(201,245,59,0.85); }
+
+/* Responsive */
+@media(max-width:900px){
+  .case-card-inner { grid-template-columns:1fr; direction:ltr!important; min-height:auto; }
+  .case-visual { min-height:360px; }
+  .case-info { border-left:none!important;border-right:none!important;border-top:1px solid var(--border); padding:48px 28px; }
+  .case-metrics { gap:24px; }
+}
+@media(max-width:600px){
+  .case-info { padding:36px 20px; }
+  .case-metrics { flex-wrap:wrap;gap:20px; }
+  .metric-val { font-size:28px; }
+}
+</style>
+</head>
+<body class="page-enter">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" class="nav-cta" data-book-call>Book a Call ↗</a>
+    </nav>
+    <div class="nav-burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <span class="mn-x" onclick="toggleMobile()">✕</span>
+  <a href="index.html" onclick="toggleMobile()">Home</a>
+  <a href="services.html" onclick="toggleMobile()">Services</a>
+  <a href="work.html" onclick="toggleMobile()">Work</a>
+  <a href="about.html" onclick="toggleMobile()">About</a>
+  <a href="pricing.html" onclick="toggleMobile()">Pricing</a>
+  <a href="contact.html" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="work-hero">
+  <div class="work-hero-bg">
+    <div class="hero-grid-bg"></div>
+    <div class="orb work-hero-orb1"></div>
+    <div class="orb work-hero-orb2"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Selected Work</span></div>
+    <h1 class="h1" style="max-width:720px" data-reveal="up" data-delay="1">Work that<br><em>speaks</em> for<br>itself.</h1>
+    <p style="font-size:18px;color:var(--text2);max-width:480px;line-height:1.75;margin-top:20px;font-weight:300" data-reveal="up" data-delay="2">
+      Two projects. Two industries. The same uncompromising approach to craft, intelligence, and results.
+    </p>
+  </div>
+</section>
+
+<!-- CASES -->
+<div class="cases">
+
+  <!-- ── CASE 1: NOVAPAY ── -->
+  <article class="case-card" id="novapay">
+    <div class="container" style="padding:0">
+      <div class="case-card-inner">
+
+        <!-- Visual -->
+        <div class="case-visual">
+          <div class="case-visual-bg novapay-bg">
+            <div class="novapay-visual">
+              <div class="fake-dashboard">
+                <div class="fd-topbar">
+                  <div class="fd-dots">
+                    <div class="fd-dot" style="background:#f87171"></div>
+                    <div class="fd-dot" style="background:#fbbf24"></div>
+                    <div class="fd-dot" style="background:#4ade80"></div>
+                  </div>
+                  <span class="fd-title">NovaPay — AI Dashboard</span>
+                </div>
+                <div class="fd-body">
+                  <div class="fd-stat-row">
+                    <div class="fd-stat">
+                      <div class="fd-stat-val lime">$2.4M</div>
+                      <div class="fd-stat-lbl">Revenue</div>
+                    </div>
+                    <div class="fd-stat">
+                      <div class="fd-stat-val">340%</div>
+                      <div class="fd-stat-lbl">Retention ↑</div>
+                    </div>
+                    <div class="fd-stat">
+                      <div class="fd-stat-val lime">98%</div>
+                      <div class="fd-stat-lbl">Uptime</div>
+                    </div>
+                  </div>
+                  <div class="fd-chart">
+                    <div class="fd-chart-bars">
+                      <div class="fd-bar" style="height:40%"></div>
+                      <div class="fd-bar" style="height:55%"></div>
+                      <div class="fd-bar" style="height:35%"></div>
+                      <div class="fd-bar" style="height:70%"></div>
+                      <div class="fd-bar" style="height:60%"></div>
+                      <div class="fd-bar" style="height:85%"></div>
+                      <div class="fd-bar active" style="height:100%"></div>
+                    </div>
+                  </div>
+                  <div class="fd-ai-chip">
+                    <div class="fd-ai-dot"></div>
+                    <span class="fd-ai-text">AI Insight: Revenue up 18% vs last week</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="case-info">
+          <div class="case-number">Project 01 / 2024</div>
+          <div class="case-tags">
+            <span class="tag tag-lime">Fintech</span>
+            <span class="tag">AI Automation</span>
+            <span class="tag">UI/UX Design</span>
+            <span class="tag">Web App</span>
+          </div>
+
+          <div class="result-badge" data-reveal="up">
+            <span class="rb-icon">🏆</span>
+            <span class="rb-text">340% increase in user retention after launch</span>
+          </div>
+
+          <h2 class="case-title" data-reveal="up" data-delay="1">NovaPay<br><span>Financial</span><br>Dashboard</h2>
+          <p class="case-desc" data-reveal="up" data-delay="2">
+            NovaPay needed a complete rebuild of their financial management platform — one that could handle real-time data, integrate AI-powered insights, and feel effortless for non-technical finance teams managing millions in transactions daily.
+          </p>
+
+          <div class="case-metrics" data-reveal="up" data-delay="3">
+            <div class="metric">
+              <div class="metric-val">340%</div>
+              <div class="metric-label">User Retention ↑</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">3hrs</div>
+              <div class="metric-label">Saved Per User / Day</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">6wk</div>
+              <div class="metric-label">Delivery Time</div>
+            </div>
+          </div>
+
+          <div class="case-highlights" data-reveal="up" data-delay="3">
+            <div class="case-hl"><span class="hl-dot"></span>Built a real-time AI assistant embedded directly in the dashboard</div>
+            <div class="case-hl"><span class="hl-dot"></span>Automated financial reporting from 4 hours to 3 minutes</div>
+            <div class="case-hl"><span class="hl-dot"></span>Redesigned 12 core user flows — all tested with real users</div>
+            <div class="case-hl"><span class="hl-dot"></span>Custom design system with 80+ reusable components</div>
+          </div>
+
+          <div class="case-tech" data-reveal="up" data-delay="4">
+            <span class="ct-pill">Next.js</span><span class="ct-pill">TypeScript</span>
+            <span class="ct-pill">OpenAI API</span><span class="ct-pill">Supabase</span>
+            <span class="ct-pill">Figma</span><span class="ct-pill">Framer Motion</span>
+          </div>
+
+          <div style="margin-top:28px" data-reveal="up" data-delay="5">
+            <a href="contact.html" class="case-arrow">Start a similar project <span>→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- ── CASE 2: SYNTHIA CRM ── -->
+  <article class="case-card" id="synthia">
+    <div class="container" style="padding:0">
+      <div class="case-card-inner">
+
+        <!-- Visual -->
+        <div class="case-visual">
+          <div class="case-visual-bg synthia-bg">
+            <div class="synthia-visual">
+              <div class="fake-crm">
+                <div class="crm-top">
+                  <span class="crm-icon">🤖</span>
+                  <span class="crm-name">Synthia CRM</span>
+                  <span class="crm-status">AI Active</span>
+                </div>
+                <div class="crm-leads">
+                  <div class="crm-lead">
+                    <div class="crm-av" style="background:rgba(248,113,113,0.15)">👩</div>
+                    <div>
+                      <div class="crm-lname">Sarah Johnson</div>
+                      <div class="crm-lsub">Enterprise · $45k deal</div>
+                    </div>
+                    <span class="crm-tag hot">HOT</span>
+                  </div>
+                  <div class="crm-lead">
+                    <div class="crm-av" style="background:rgba(251,191,36,0.12)">👨</div>
+                    <div>
+                      <div class="crm-lname">Mike Torres</div>
+                      <div class="crm-lsub">Mid-Market · $12k deal</div>
+                    </div>
+                    <span class="crm-tag warm">WARM</span>
+                  </div>
+                  <div class="crm-lead">
+                    <div class="crm-av" style="background:rgba(157,122,247,0.15)">👩</div>
+                    <div>
+                      <div class="crm-lname">Lisa Chen</div>
+                      <div class="crm-lsub">SMB · $3.2k deal</div>
+                    </div>
+                    <span class="crm-tag auto">AUTO ✦</span>
+                  </div>
+                </div>
+                <div class="crm-ai-box">
+                  <div class="crm-ai-hd"><span>🧠</span> AI Follow-up Engine</div>
+                  <div class="crm-ai-msg">Auto-sent <b>3 personalised emails</b> today. <b>Lisa Chen</b> replied in 4 minutes. Conversion probability: <b style="color:#9d7af7">87%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="case-info">
+          <div class="case-number">Project 02 / 2024</div>
+          <div class="case-tags">
+            <span class="tag tag-lime">SaaS</span>
+            <span class="tag">AI Agents</span>
+            <span class="tag">CRM</span>
+            <span class="tag">Automation</span>
+          </div>
+
+          <div class="result-badge" data-reveal="up">
+            <span class="rb-icon">⚡</span>
+            <span class="rb-text">78% reduction in manual sales work</span>
+          </div>
+
+          <h2 class="case-title" data-reveal="up" data-delay="1">Synthia<br><span>AI-Powered</span><br>CRM</h2>
+          <p class="case-desc" data-reveal="up" data-delay="2">
+            Synthia's sales team was drowning in manual follow-ups, losing deals to slow response times. We built them an AI-native CRM that autonomously qualifies leads, drafts personalised outreach, and predicts deal outcomes — all without human intervention.
+          </p>
+
+          <div class="case-metrics" data-reveal="up" data-delay="3">
+            <div class="metric">
+              <div class="metric-val">78%</div>
+              <div class="metric-label">Less Manual Work</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">+40%</div>
+              <div class="metric-label">Conversion Rate</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">8wk</div>
+              <div class="metric-label">Build to Launch</div>
+            </div>
+          </div>
+
+          <div class="case-highlights" data-reveal="up" data-delay="3">
+            <div class="case-hl"><span class="hl-dot"></span>AI agent that writes and sends personalised follow-up emails</div>
+            <div class="case-hl"><span class="hl-dot"></span>Lead scoring model trained on 18 months of historical data</div>
+            <div class="case-hl"><span class="hl-dot"></span>Automated pipeline management — zero manual data entry</div>
+            <div class="case-hl"><span class="hl-dot"></span>Real-time deal prediction with 87% accuracy rate</div>
+          </div>
+
+          <div class="case-tech" data-reveal="up" data-delay="4">
+            <span class="ct-pill">React</span><span class="ct-pill">Python</span>
+            <span class="ct-pill">LangChain</span><span class="ct-pill">OpenAI</span>
+            <span class="ct-pill">PostgreSQL</span><span class="ct-pill">n8n</span>
+            <span class="ct-pill">Resend</span>
+          </div>
+
+          <div style="margin-top:28px" data-reveal="up" data-delay="5">
+            <a href="contact.html" class="case-arrow">Build your AI product <span>→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- CTA -->
+<section class="section" style="background:var(--bg1);border-top:1px solid var(--border)">
+  <div class="container" style="text-align:center">
+    <div class="eyebrow" style="justify-content:center" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Next Up</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Your project<br>could be <em>here</em></h2>
+    <p style="font-size:17px;color:var(--text2);max-width:400px;margin:16px auto 40px;line-height:1.75;font-weight:300" data-reveal="up" data-delay="2">We take on a limited number of projects per quarter to ensure full focus and exceptional results.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap" data-reveal="up" data-delay="3">
+      <a href="contact.html" class="btn btn-lime">Start a Project <span class="btn-arrow">→</span></a>
+      <a href="#" class="btn btn-outline" data-book-call>Book a Free Call</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a>
+        <p>AI automation and UI/UX design agency building digital experiences that think, adapt, and convert.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon">𝕏</a><a href="#" class="social-icon">in</a>
+          <a href="#" class="social-icon">◑</a><a href="mailto:harsukhman5678@gmail.com" class="social-icon">✉</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">AI Automation</a></li><li><a href="services.html">UI/UX Design</a></li><li><a href="services.html">Web Development</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="work.html">Our Work</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:harsukhman5678@gmail.com">hello@webstarzer.com</a></li><li><a href="#" data-book-call>Book a Call</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 <span>WebStarzer</span>. Crafted with obsession.</div>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

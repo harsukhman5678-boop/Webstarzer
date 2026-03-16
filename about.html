@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About — WebStarzer</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{padding:160px 0 100px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.about-orb1{width:600px;height:600px;background:var(--purple);top:-180px;right:-120px;}
+.about-orb2{width:400px;height:400px;background:var(--lime);bottom:-120px;left:-80px;opacity:.18;}
+
+/* Mission */
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.mission-big{font-family:var(--font-d);font-size:clamp(24px,3vw,38px);font-weight:700;color:white;line-height:1.3;letter-spacing:-1px;}
+.mission-big span{color:var(--lime);}
+.mission-quote{font-size:64px;color:var(--lime);opacity:0.3;font-family:serif;line-height:1;margin-bottom:12px;}
+.mission-text{font-size:16px;color:var(--text2);line-height:1.85;font-weight:300;}
+
+/* Values */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+.value-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:32px;transition:all 0.3s;}
+.value-card:hover{border-color:rgba(201,245,59,0.2);transform:translateY(-4px);}
+.value-icon{font-size:28px;margin-bottom:16px;}
+.value-title{font-family:var(--font-d);font-size:17px;font-weight:700;color:white;margin-bottom:10px;}
+.value-desc{font-size:13.5px;color:var(--text2);line-height:1.75;}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:56px;}
+.team-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all 0.3s;}
+.team-card:hover{border-color:rgba(201,245,59,0.2);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+.team-photo{height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;}
+.team-photo-bg{position:absolute;inset:0;}
+.team-info{padding:22px;}
+.team-name{font-family:var(--font-d);font-size:17px;font-weight:700;color:white;margin-bottom:4px;}
+.team-role{font-size:12px;color:var(--lime);font-weight:600;letter-spacing:0.5px;margin-bottom:10px;}
+.team-bio{font-size:12.5px;color:var(--text2);line-height:1.7;}
+
+/* Stats wall */
+.stats-wall{background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);}
+.stat-block{padding:40px 32px;border-right:1px solid var(--border);text-align:center;}
+.stat-block:last-child{border-right:none;}
+.stat-block-num{font-family:var(--font-d);font-size:52px;font-weight:800;color:white;line-height:1;margin-bottom:6px;}
+.stat-block-num span{color:var(--lime);}
+.stat-block-label{font-size:12px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+
+@media(max-width:900px){
+  .mission-grid,.values-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat-block:nth-child(2){border-right:none;}
+  .stat-block:nth-child(3){border-top:1px solid var(--border);border-right:1px solid var(--border);}
+  .stat-block:nth-child(4){border-top:1px solid var(--border);}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body class="page-enter">
+<nav class="nav"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a>
+  <nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="#" class="nav-cta" data-book-call>Book a Call ↗</a></nav>
+  <div class="nav-burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</div></nav>
+<div class="mobile-menu"><span class="mn-x" onclick="toggleMobile()">✕</span><a href="index.html" onclick="toggleMobile()">Home</a><a href="services.html" onclick="toggleMobile()">Services</a><a href="work.html" onclick="toggleMobile()">Work</a><a href="about.html" onclick="toggleMobile()">About</a><a href="pricing.html" onclick="toggleMobile()">Pricing</a><a href="contact.html" onclick="toggleMobile()">Contact</a></div>
+
+<section class="page-hero">
+  <div class="orb about-orb1"></div><div class="orb about-orb2"></div><div class="hero-grid-bg"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Our Story</span></div>
+    <h1 class="h1" data-reveal="up" data-delay="1">We're the agency<br>that <em>actually</em><br>gets AI.</h1>
+    <p style="font-size:18px;color:var(--text2);max-width:520px;line-height:1.75;margin-top:20px;font-weight:300" data-reveal="up" data-delay="2">Founded in 2024 by designers and engineers obsessed with the intersection of great craft and emerging AI technology.</p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section">
+  <div class="container">
+    <div class="mission-grid">
+      <div data-reveal="left">
+        <div class="mission-quote">"</div>
+        <div class="mission-big">We believe <span>AI and great design</span> aren't opposites. They're the most powerful combination in the history of digital products.</div>
+      </div>
+      <div data-reveal="right">
+        <div class="eyebrow"><div class="eyebrow-dash"></div><span class="eyebrow-text">Our Mission</span></div>
+        <p class="mission-text" style="margin-top:16px">WebStarzer was built on a simple belief: most companies are leaving enormous value on the table because their design and technology teams don't speak the same language.<br><br>We fix that. We're a hybrid team — designers who understand AI, engineers who care about craft — and we build products that look incredible and operate intelligently.<br><br>Every project we take on, we ask the same question: <strong style="color:white">what would this look like if it was 10× better?</strong> Then we build that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">What We Stand For</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Our <em>values</em></h2>
+    <div class="values-grid">
+      <div class="value-card" data-reveal="up" data-delay="1"><div class="value-icon">🔬</div><div class="value-title">Craft over speed</div><p class="value-desc">We'd rather take one more day and ship something exceptional than rush something mediocre. Every detail matters.</p></div>
+      <div class="value-card" data-reveal="up" data-delay="2"><div class="value-icon">🪟</div><div class="value-title">Radical transparency</div><p class="value-desc">No surprises. Weekly demos, open communication, and honest timelines. You always know exactly where things stand.</p></div>
+      <div class="value-card" data-reveal="up" data-delay="3"><div class="value-icon">📊</div><div class="value-title">Results-first thinking</div><p class="value-desc">Beautiful design is a means to an end. The end is measurable business impact. We track both.</p></div>
+      <div class="value-card" data-reveal="up" data-delay="4"><div class="value-icon">🔁</div><div class="value-title">Continuous improvement</div><p class="value-desc">Great products are never finished. We build relationships where we keep optimising long after launch.</p></div>
+      <div class="value-card" data-reveal="up" data-delay="5"><div class="value-icon">🤝</div><div class="value-title">True partnership</div><p class="value-desc">We act like a member of your team, not a vendor. Your success is our success — we're deeply invested in outcomes.</p></div>
+      <div class="value-card" data-reveal="up" data-delay="6"><div class="value-icon">🌍</div><div class="value-title">Remote-native</div><p class="value-desc">We've been fully distributed from day one. Our async-first culture means faster work and the best talent, anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-wall">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-block" data-reveal="up" data-delay="1"><div class="stat-block-num"><span data-count="120" data-suffix="+">0+</span></div><div class="stat-block-label">Projects Delivered</div></div>
+      <div class="stat-block" data-reveal="up" data-delay="2"><div class="stat-block-num"><span data-count="98" data-suffix="%">0%</span></div><div class="stat-block-label">Client Satisfaction</div></div>
+      <div class="stat-block" data-reveal="up" data-delay="3"><div class="stat-block-num"><span data-count="14" data-suffix="">0</span></div><div class="stat-block-label">Team Members</div></div>
+      <div class="stat-block" data-reveal="up" data-delay="4"><div class="stat-block-num"><span data-count="22" data-suffix="">0</span></div><div class="stat-block-label">Countries Served</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">The Team</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Built by <em>obsessives</em></h2>
+    <div class="team-grid">
+      <div class="team-card" data-reveal="up" data-delay="1">
+        <div class="team-photo"><div class="team-photo-bg" style="background:linear-gradient(135deg,#071628,#0f2840)"></div><span style="position:relative;z-index:1">👨‍💻</span></div>
+        <div class="team-info"><div class="team-name">Harsukhman Singh</div><div class="team-role">Founder & CEO</div><p class="team-bio">Full-stack engineer turned agency founder. Obsessed with AI systems and making them usable for real businesses.</p></div>
+      </div>
+      <div class="team-card" data-reveal="up" data-delay="2">
+        <div class="team-photo"><div class="team-photo-bg" style="background:linear-gradient(135deg,#120820,#1e1040)"></div><span style="position:relative;z-index:1">👩‍🎨</span></div>
+        <div class="team-info"><div class="team-name">Priya Mehta</div><div class="team-role">Head of Design</div><p class="team-bio">Former design lead at a Series B fintech. Specialises in complex data visualisation and zero-friction UX.</p></div>
+      </div>
+      <div class="team-card" data-reveal="up" data-delay="3">
+        <div class="team-photo"><div class="team-photo-bg" style="background:linear-gradient(135deg,#0a1a06,#142a0e)"></div><span style="position:relative;z-index:1">👨‍🔬</span></div>
+        <div class="team-info"><div class="team-name">Daniel Park</div><div class="team-role">AI Systems Lead</div><p class="team-bio">ML engineer with 6 years building production AI systems. Knows how to make LLMs reliable at scale.</p></div>
+      </div>
+      <div class="team-card" data-reveal="up" data-delay="4">
+        <div class="team-photo"><div class="team-photo-bg" style="background:linear-gradient(135deg,#1a0a06,#2a140a)"></div><span style="position:relative;z-index:1">👩‍💼</span></div>
+        <div class="team-info"><div class="team-name">Amara Osei</div><div class="team-role">Head of Strategy</div><p class="team-bio">Ex-McKinsey, now helping ambitious companies find their AI advantage before the market catches up.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:var(--bg1);border-top:1px solid var(--border);text-align:center">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Work With Us</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Let's build<br>something <em>great</em></h2>
+    <p style="font-size:17px;color:var(--text2);max-width:380px;margin:16px auto 40px;line-height:1.75;font-weight:300" data-reveal="up" data-delay="2">We're selective about who we work with — so every client gets our full attention.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap" data-reveal="up" data-delay="3">
+      <a href="contact.html" class="btn btn-lime">Start a Project <span class="btn-arrow">→</span></a>
+      <a href="#" class="btn btn-outline" data-book-call>Book a Free Call</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a><p>AI automation + UI/UX design agency.</p><div class="footer-socials"><a href="#" class="social-icon">𝕏</a><a href="#" class="social-icon">in</a><a href="mailto:harsukhman5678@gmail.com" class="social-icon">✉</a></div></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">AI Automation</a></li><li><a href="services.html">UI/UX Design</a></li><li><a href="services.html">Web Development</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:harsukhman5678@gmail.com">hello@webstarzer.com</a></li><li><a href="#" data-book-call>Book a Call</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2024 <span>WebStarzer</span>.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WebStarzer — AI Automation & UI/UX Agency</title>
+<meta name="description" content="WebStarzer builds intelligent digital experiences through AI automation and precision UI/UX design.">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ═══ HOME PAGE STYLES ═══ */
+
+/* Hero */
+#hero {
+  min-height:100vh; display:flex; align-items:center;
+  position:relative; overflow:hidden; padding-top:68px;
+}
+.hero-bg { position:absolute; inset:0; }
+.hero-orb-1 { width:700px;height:700px;background:var(--lime);top:-200px;right:-180px;animation-delay:0s; }
+.hero-orb-2 { width:500px;height:500px;background:var(--blue);bottom:-200px;left:-100px;animation-delay:-3.5s; }
+.hero-orb-3 { width:350px;height:350px;background:var(--purple);top:40%;left:35%;opacity:0.14;animation-delay:-6s; }
+
+.hero-content { position:relative; z-index:2; padding:80px 0 120px; max-width:860px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:9px;
+  border:1px solid rgba(201,245,59,0.3); background:rgba(201,245,59,0.05);
+  padding:7px 16px; border-radius:100px;
+  font-size:12px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--lime); margin-bottom:36px;
+}
+.badge-dot { width:6px;height:6px;border-radius:50%;background:var(--lime);animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+.hero-h1 {
+  font-family:var(--font-d); font-weight:800;
+  font-size:clamp(58px,8.5vw,118px);
+  line-height:0.92; letter-spacing:-4px;
+  margin-bottom:32px;
+}
+.hero-h1 .w1 { display:block; color:white; }
+.hero-h1 .w2 {
+  display:block;
+  background:linear-gradient(125deg,#c9f53b 0%,#a8d620 45%,#7ab000 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero-h1 .w3 { display:block; color:var(--text3); }
+
+.hero-desc {
+  font-size:clamp(16px,1.8vw,20px); color:var(--text2);
+  line-height:1.75; max-width:500px; margin-bottom:52px; font-weight:300;
+}
+.hero-btns { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.hero-stats {
+  display:flex; gap:48px; margin-top:72px;
+  padding-top:40px; border-top:1px solid var(--border);
+}
+.hs-num {
+  font-family:var(--font-d); font-size:42px; font-weight:800;
+  color:white; line-height:1;
+}
+.hs-num sup { font-size:20px; color:var(--lime); vertical-align:super; }
+.hs-label { font-size:12px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
+
+/* Ticker */
+.ticker-bar {
+  background:var(--bg1); border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden; height:46px; display:flex; align-items:center;
+}
+.ticker-track {
+  display:flex; gap:0; white-space:nowrap;
+  animation:tickerMove 22s linear infinite;
+}
+.ticker-item {
+  padding:0 36px; font-size:12px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--text3); font-weight:600;
+}
+.ticker-dot { color:var(--lime); }
+@keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* Services preview */
+.services-intro-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:2px;
+  border:1px solid var(--border); margin-top:64px;
+}
+.si-card {
+  background:var(--bg1); padding:48px 40px;
+  border-right:1px solid var(--border);
+  position:relative; overflow:hidden; transition:background 0.35s;
+}
+.si-card:nth-child(even) { border-right:none; }
+.si-card:nth-child(3),.si-card:nth-child(4) { border-top:1px solid var(--border); }
+.si-card::before {
+  content:''; position:absolute; top:0;left:0;right:0; height:2px;
+  background:var(--lime); transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s;
+}
+.si-card:hover { background:var(--bg3); }
+.si-card:hover::before { transform:scaleX(1); }
+.si-num { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--text3); margin-bottom:28px; font-weight:700; }
+.si-icon {
+  width:52px;height:52px;border-radius:13px;
+  background:var(--lime-dim);border:1px solid rgba(201,245,59,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;transition:all 0.3s;
+}
+.si-card:hover .si-icon { background:rgba(201,245,59,0.18);transform:scale(1.06); }
+.si-title { font-family:var(--font-d);font-size:20px;font-weight:700;color:white;margin-bottom:12px;line-height:1.2; }
+.si-desc { font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:24px; }
+.si-link { font-size:13px;font-weight:700;color:var(--lime);display:flex;align-items:center;gap:6px;transition:gap 0.2s; }
+.si-card:hover .si-link { gap:10px; }
+
+/* Why Us */
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.why-visual {
+  position:relative; aspect-ratio:1;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.why-canvas { width:100%; height:100%; }
+
+.why-points { display:flex; flex-direction:column; gap:28px; margin-top:36px; }
+.why-point { display:flex; align-items:flex-start; gap:16px; }
+.why-point-icon {
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  background:var(--lime-dim);border:1px solid rgba(201,245,59,0.18);
+  display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:2px;
+}
+.why-point-title { font-family:var(--font-d);font-size:15px;font-weight:700;color:white;margin-bottom:5px; }
+.why-point-desc { font-size:13.5px;color:var(--text2);line-height:1.7; }
+
+/* CTA Banner */
+.cta-banner {
+  background:var(--bg1); border:1px solid var(--border);
+  border-radius:24px; padding:72px 64px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.cta-banner-orb {
+  position:absolute; width:500px;height:500px;border-radius:50%;
+  background:var(--lime); left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  filter:blur(130px); opacity:0.06; pointer-events:none;
+}
+.cta-banner h2 { font-family:var(--font-d);font-size:clamp(36px,4vw,58px);font-weight:800;color:white;letter-spacing:-2px;line-height:1.05;margin-bottom:16px; }
+.cta-banner h2 span { color:var(--lime); }
+.cta-banner p { font-size:17px;color:var(--text2);max-width:420px;margin:0 auto 40px;line-height:1.7; }
+.cta-banner-btns { display:flex;justify-content:center;gap:14px;flex-wrap:wrap; }
+
+/* Testimonials strip */
+.testi-strip { display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:64px; }
+.testi-card {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:18px;padding:32px;transition:all 0.32s;
+}
+.testi-card:hover { border-color:rgba(201,245,59,0.2);transform:translateY(-5px); }
+.testi-stars { display:flex;gap:3px;margin-bottom:16px; }
+.testi-stars span { color:var(--lime);font-size:12px; }
+.testi-text { font-size:14px;color:var(--text);line-height:1.8;margin-bottom:24px;font-style:italic; }
+.testi-text::before { content:'\201C';color:var(--lime);font-size:22px;font-style:normal;display:block;margin-bottom:8px; }
+.testi-author { display:flex;align-items:center;gap:12px; }
+.testi-av { width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0; }
+.testi-name { font-size:13.5px;font-weight:700;color:white; }
+.testi-role { font-size:11.5px;color:var(--text3);margin-top:2px; }
+
+/* Marquee clients */
+.clients-marquee-wrap { overflow:hidden;padding:20px 0; }
+.clients-marquee-track { display:flex;gap:0;animation:marqueeL 20s linear infinite; }
+.clients-marquee-track.reverse { animation-direction:reverse; }
+@keyframes marqueeL { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+.client-chip {
+  flex-shrink:0;padding:0 32px;
+  font-family:var(--font-d);font-size:20px;font-weight:600;
+  color:var(--text3);letter-spacing:-0.5px;white-space:nowrap;
+  transition:color 0.2s;
+}
+.client-chip:hover { color:var(--text2); }
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-h1{letter-spacing:-2px;}
+  .hero-stats{gap:28px;}
+  .services-intro-grid{grid-template-columns:1fr;}
+  .si-card{border-right:none!important;border-top:1px solid var(--border);}
+  .si-card:first-child{border-top:none;}
+  .why-grid{grid-template-columns:1fr;}
+  .why-visual{max-height:300px;}
+  .testi-strip{grid-template-columns:1fr;}
+  .cta-banner{padding:48px 28px;}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:54px;letter-spacing:-2px;}
+  .hero-stats{flex-direction:column;gap:20px;}
+  .hero-btns{flex-direction:column;}
+  .hero-btns .btn{justify-content:center;}
+}
+</style>
+</head>
+<body class="page-enter">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logomark"></div>
+      WebStarzer
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" class="nav-cta" data-book-call>Book a Call ↗</a>
+    </nav>
+    <div class="nav-burger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <span class="mn-x" onclick="toggleMobile()">✕</span>
+  <a href="index.html" onclick="toggleMobile()">Home</a>
+  <a href="services.html" onclick="toggleMobile()">Services</a>
+  <a href="work.html" onclick="toggleMobile()">Work</a>
+  <a href="about.html" onclick="toggleMobile()">About</a>
+  <a href="pricing.html" onclick="toggleMobile()">Pricing</a>
+  <a href="contact.html" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid-bg"></div>
+    <div class="orb hero-orb-1"></div>
+    <div class="orb hero-orb-2"></div>
+    <div class="orb hero-orb-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge" data-reveal="up">
+        <span class="badge-dot"></span>
+        AI-Powered Agency · Est. 2024
+      </div>
+      <h1 class="hero-h1">
+        <span class="w1" data-reveal="up" data-delay="1">We Build</span>
+        <span class="w2" data-reveal="up" data-delay="2">Intelligent</span>
+        <span class="w3" data-reveal="up" data-delay="3">Experiences</span>
+      </h1>
+      <p class="hero-desc" data-reveal="up" data-delay="3">
+        WebStarzer merges cutting-edge AI automation with obsessive UI/UX design — crafting digital products that think, adapt, and convert at scale.
+      </p>
+      <div class="hero-btns" data-reveal="up" data-delay="4">
+        <a href="contact.html" class="btn btn-lime">Start a Project <span class="btn-arrow">→</span></a>
+        <a href="work.html" class="btn btn-outline">View Our Work</a>
+      </div>
+      <div class="hero-stats" data-reveal="up" data-delay="5">
+        <div>
+          <div class="hs-num"><span data-count="120" data-suffix="+">0+</span></div>
+          <div class="hs-label">Projects Delivered</div>
+        </div>
+        <div>
+          <div class="hs-num"><span data-count="98" data-suffix="%">0%</span></div>
+          <div class="hs-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="hs-num"><span data-count="4" data-suffix="×">0×</span></div>
+          <div class="hs-label">Avg. ROI Boost</div>
+        </div>
+        <div>
+          <div class="hs-num"><span data-count="3" data-suffix=" yrs">0 yrs</span></div>
+          <div class="hs-label">In Business</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <span class="ticker-item">AI Automation <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">UI/UX Design <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Web Development <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Product Strategy <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">LLM Integration <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Design Systems <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">CRO Optimization <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">AI Agents <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">AI Automation <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">UI/UX Design <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Web Development <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Product Strategy <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">LLM Integration <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Design Systems <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">CRO Optimization <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">AI Agents <span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- CLIENTS MARQUEE -->
+<section class="section-sm" style="overflow:hidden;background:var(--bg1);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <p style="text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);font-weight:700;margin-bottom:32px" data-reveal="up">Trusted by teams at</p>
+  </div>
+  <div class="clients-marquee-wrap">
+    <div class="clients-marquee-track">
+      <span class="client-chip">Vercel</span><span class="client-chip">Stripe</span>
+      <span class="client-chip">Linear</span><span class="client-chip">Figma</span>
+      <span class="client-chip">Notion</span><span class="client-chip">Supabase</span>
+      <span class="client-chip">Raycast</span><span class="client-chip">Loom</span>
+      <span class="client-chip">Vercel</span><span class="client-chip">Stripe</span>
+      <span class="client-chip">Linear</span><span class="client-chip">Figma</span>
+      <span class="client-chip">Notion</span><span class="client-chip">Supabase</span>
+      <span class="client-chip">Raycast</span><span class="client-chip">Loom</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">What We Do</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Services that <em>scale</em><br>your entire business</h2>
+    <p style="font-size:17px;color:var(--text2);max-width:460px;line-height:1.75;margin-top:14px;margin-bottom:0;font-weight:300" data-reveal="up" data-delay="2">From zero to launch and beyond — every layer, handled with intelligence.</p>
+    <div class="services-intro-grid" data-reveal="up" data-delay="2">
+      <div class="si-card">
+        <div class="si-num">01</div>
+        <div class="si-icon">🤖</div>
+        <div class="si-title">AI Automation</div>
+        <p class="si-desc">Custom AI workflows that eliminate repetitive tasks, reduce overhead, and unlock new capabilities — from chatbots to full pipeline automation.</p>
+        <a href="services.html#ai" class="si-link">Explore service <span>→</span></a>
+      </div>
+      <div class="si-card">
+        <div class="si-num">02</div>
+        <div class="si-icon">🎨</div>
+        <div class="si-title">UI/UX Design</div>
+        <p class="si-desc">Interfaces grounded in user research and behavioral psychology. We don't just make things beautiful — we make them irresistible to use.</p>
+        <a href="services.html#design" class="si-link">Explore service <span>→</span></a>
+      </div>
+      <div class="si-card">
+        <div class="si-num">03</div>
+        <div class="si-icon">⚡</div>
+        <div class="si-title">Web Development</div>
+        <p class="si-desc">Production-grade applications built on cutting-edge stacks. Lightning fast, accessible, and engineered to turn visitors into customers.</p>
+        <a href="services.html#dev" class="si-link">Explore service <span>→</span></a>
+      </div>
+      <div class="si-card">
+        <div class="si-num">04</div>
+        <div class="si-icon">🧠</div>
+        <div class="si-title">AI Product Strategy</div>
+        <p class="si-desc">We identify exactly where AI creates maximum leverage in your product, then build, test, and validate it. Strategy meets execution.</p>
+        <a href="services.html#strategy" class="si-link">Explore service <span>→</span></a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px" data-reveal="up">
+      <a href="services.html" class="btn btn-outline">View All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" style="background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Why WebStarzer</span></div>
+        <h2 class="h2" data-reveal="up" data-delay="1">Built different.<br><em>Delivers different.</em></h2>
+        <p style="font-size:16px;color:var(--text2);line-height:1.8;margin-top:16px;font-weight:300" data-reveal="up" data-delay="2">Most agencies separate design, development, and strategy. We merge all three into one seamless process — faster shipping, fewer handoffs, better results.</p>
+        <div class="why-points" data-reveal="up" data-delay="3">
+          <div class="why-point">
+            <div class="why-point-icon">⚡</div>
+            <div>
+              <div class="why-point-title">10× Faster Delivery</div>
+              <div class="why-point-desc">AI-assisted workflows cut production time dramatically without sacrificing quality or craft.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">🎯</div>
+            <div>
+              <div class="why-point-title">Data-Driven Design</div>
+              <div class="why-point-desc">Every design decision is backed by user research, A/B testing, and conversion data — not guesswork.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">🔒</div>
+            <div>
+              <div class="why-point-title">You Own Everything</div>
+              <div class="why-point-desc">Full source code, design files, and documentation transfer to you on project completion. No lock-in.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:36px" data-reveal="up" data-delay="4">
+          <a href="about.html" class="btn btn-outline">Meet the Team →</a>
+        </div>
+      </div>
+      <div data-reveal="right">
+        <div class="why-visual">
+          <canvas class="why-canvas" id="why-canvas" width="480" height="480"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Client Stories</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Words from<br>our <em>clients</em></h2>
+    <div class="testi-strip">
+      <div class="testi-card" data-reveal="up" data-delay="1">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">WebStarzer rebuilt our entire dashboard with an embedded AI assistant. Our team saves 3 hours per day. Best technology investment we've ever made.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(91,140,247,0.15)">👨‍💼</div>
+          <div><div class="testi-name">Marcus Chen</div><div class="testi-role">CTO · NovaPay Financial</div></div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal="up" data-delay="2">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">I've worked with 7 agencies. None understood the intersection of design and tech the way WebStarzer does. 6 weeks, not 6 months.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(157,122,247,0.15)">👩‍💼</div>
+          <div><div class="testi-name">Aisha Patel</div><div class="testi-role">Founder · Verdant Commerce</div></div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal="up" data-delay="3">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">The AI automation workflows are genuinely mind-blowing. Our sales team no longer does manual follow-ups. Conversions are up 40%.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(201,245,59,0.1)">👨‍💻</div>
+          <div><div class="testi-name">James Okafor</div><div class="testi-role">CEO · Synthia Technologies</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section" style="background:var(--bg1);border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="cta-banner" data-reveal="scale">
+      <div class="cta-banner-orb"></div>
+      <h2>Ready to build something <span>remarkable?</span></h2>
+      <p>Join 120+ companies who chose WebStarzer to turn vision into reality.</p>
+      <div class="cta-banner-btns">
+        <a href="contact.html" class="btn btn-lime">Start Your Project <span class="btn-arrow">→</span></a>
+        <a href="#" class="btn btn-outline" data-book-call>Book a Free Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logomark"></div>
+          WebStarzer
+        </a>
+        <p>AI automation and UI/UX design agency building digital experiences that think, adapt, and convert.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon">𝕏</a>
+          <a href="#" class="social-icon">in</a>
+          <a href="#" class="social-icon">◑</a>
+          <a href="mailto:harsukhman5678@gmail.com" class="social-icon">✉</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#ai">AI Automation</a></li>
+          <li><a href="services.html#design">UI/UX Design</a></li>
+          <li><a href="services.html#dev">Web Development</a></li>
+          <li><a href="services.html#strategy">AI Strategy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="work.html">Our Work</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:harsukhman5678@gmail.com">hello@webstarzer.com</a></li>
+          <li><a href="#" data-book-call>Book a Free Call</a></li>
+          <li><a href="contact.html">Project Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 <span>WebStarzer</span>. Crafted with obsession.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+// Why canvas animation
+const wc = document.getElementById('why-canvas');
+if(wc) {
+  const ctx = wc.getContext('2d');
+  let t = 0;
+  const nodes = Array.from({length:12}, (_,i) => ({
+    x: 240 + Math.cos(i/12*Math.PI*2)*160,
+    y: 240 + Math.sin(i/12*Math.PI*2)*160,
+    vx:(Math.random()-.5)*0.5, vy:(Math.random()-.5)*0.5,
+    phase: i/12*Math.PI*2
+  }));
+  function drawCanvas() {
+    ctx.clearRect(0,0,480,480);
+    ctx.fillStyle='#111117'; ctx.fillRect(0,0,480,480);
+    t+=0.012;
+    nodes.forEach((n,i) => {
+      n.x += n.vx + Math.sin(t+n.phase)*0.4;
+      n.y += n.vy + Math.cos(t+n.phase)*0.4;
+      if(n.x<60||n.x>420) n.vx*=-1;
+      if(n.y<60||n.y>420) n.vy*=-1;
+    });
+    // Lines
+    nodes.forEach((a,i) => {
+      nodes.forEach((b,j) => {
+        if(j<=i) return;
+        const d = Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<180) {
+          const alpha = (1-d/180)*0.35;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(201,245,59,${alpha})`; ctx.lineWidth=1; ctx.stroke();
+        }
+      });
+    });
+    // Nodes
+    nodes.forEach(n => {
+      const g = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,14);
+      g.addColorStop(0,'rgba(201,245,59,0.9)'); g.addColorStop(1,'transparent');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,14,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(201,245,59,0.95)'; ctx.beginPath(); ctx.arc(n.x,n.y,3.5,0,Math.PI*2); ctx.fill();
+    });
+    // Center label
+    ctx.fillStyle='rgba(201,245,59,0.6)'; ctx.font='700 12px Syne,sans-serif';
+    ctx.textAlign='center'; ctx.fillText('AI NETWORK', 240, 244);
+    requestAnimationFrame(drawCanvas);
+  }
+  drawCanvas();
+}
+</script>
+</body>
+</html>

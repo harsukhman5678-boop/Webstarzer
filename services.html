@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Services — WebStarzer</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero { padding:160px 0 100px; position:relative; overflow:hidden; border-bottom:1px solid var(--border); }
+.ph-orb1 { width:550px;height:550px;background:var(--lime);top:-180px;right:-120px; }
+.ph-orb2 { width:380px;height:380px;background:var(--blue);bottom:-120px;left:-80px; }
+
+/* Service Sections */
+.svc-section { padding:96px 0; border-bottom:1px solid var(--border); }
+.svc-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:56px; }
+.svc-section:nth-child(even) .svc-grid { direction:rtl; }
+.svc-section:nth-child(even) .svc-content, .svc-section:nth-child(even) .svc-features { direction:ltr; }
+.svc-visual-box {
+  background:var(--bg2); border:1px solid var(--border); border-radius:20px;
+  aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; font-size:88px;
+}
+.svc-vbg { position:absolute;inset:0; }
+.svc-icon-big { position:relative;z-index:1;filter:drop-shadow(0 0 30px currentColor); }
+
+.svc-num { font-family:var(--font-d);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);font-weight:700;margin-bottom:16px; }
+.svc-title { font-family:var(--font-d);font-size:clamp(28px,3vw,42px);font-weight:800;color:white;line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px; }
+.svc-title span { color:var(--lime); }
+.svc-desc { font-size:15.5px;color:var(--text2);line-height:1.8;margin-bottom:32px;font-weight:300; }
+
+.svc-features { display:flex;flex-direction:column;gap:14px; }
+.svc-feat {
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px; border-radius:10px;
+  border:1px solid transparent;
+  transition:all 0.25s;
+}
+.svc-feat:hover { background:var(--bg2);border-color:var(--border); }
+.svc-feat-icon { width:32px;height:32px;border-radius:8px;background:var(--lime-dim);border:1px solid rgba(201,245,59,0.18);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px; }
+.svc-feat-title { font-size:14px;font-weight:700;color:white;margin-bottom:3px; }
+.svc-feat-desc { font-size:12.5px;color:var(--text2);line-height:1.6; }
+
+.svc-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:24px; }
+
+/* Process mini */
+.process-mini { background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 0; }
+.pm-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);margin-top:48px; }
+.pm-step { padding:36px 28px;border-right:1px solid var(--border);transition:background 0.3s; }
+.pm-step:last-child { border-right:none; }
+.pm-step:hover { background:var(--bg3); }
+.pm-num { font-family:var(--font-d);font-size:52px;font-weight:800;color:rgba(255,255,255,0.04);margin-bottom:16px;line-height:1; }
+.pm-icon { font-size:22px;margin-bottom:12px; }
+.pm-title { font-family:var(--font-d);font-size:15px;font-weight:700;color:white;margin-bottom:8px; }
+.pm-desc { font-size:12.5px;color:var(--text2);line-height:1.7; }
+
+/* Tech grid */
+.tech-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:44px; }
+.tech-item {
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:all 0.2s;text-align:center;
+}
+.tech-item:hover { background:var(--bg3);border-color:rgba(201,245,59,0.2);transform:translateY(-3px); }
+.tech-item-icon { font-size:24px; }
+.tech-item-name { font-size:12px;font-weight:600;color:var(--text2); }
+
+@media(max-width:900px){
+  .svc-grid{grid-template-columns:1fr;gap:40px;direction:ltr!important;}
+  .pm-grid{grid-template-columns:1fr 1fr;}
+  .pm-step:nth-child(2){border-right:none;}
+  .pm-step:nth-child(3){border-top:1px solid var(--border);border-right:1px solid var(--border);}
+  .pm-step:nth-child(4){border-top:1px solid var(--border);}
+}
+@media(max-width:600px){
+  .pm-grid{grid-template-columns:1fr;}
+  .pm-step{border-right:none!important;border-top:1px solid var(--border);}
+  .pm-step:first-child{border-top:none;}
+}
+</style>
+</head>
+<body class="page-enter">
+<nav class="nav"><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a>
+    <a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+    <a href="#" class="nav-cta" data-book-call>Book a Call ↗</a>
+  </nav>
+  <div class="nav-burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</div></nav>
+<div class="mobile-menu">
+  <span class="mn-x" onclick="toggleMobile()">✕</span>
+  <a href="index.html" onclick="toggleMobile()">Home</a><a href="services.html" onclick="toggleMobile()">Services</a>
+  <a href="work.html" onclick="toggleMobile()">Work</a><a href="about.html" onclick="toggleMobile()">About</a>
+  <a href="pricing.html" onclick="toggleMobile()">Pricing</a><a href="contact.html" onclick="toggleMobile()">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="orb ph-orb1"></div><div class="orb ph-orb2"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Our Services</span></div>
+    <h1 class="h1" data-reveal="up" data-delay="1">Every layer.<br><em>One team.</em></h1>
+    <p style="font-size:18px;color:var(--text2);max-width:500px;line-height:1.75;margin-top:20px;font-weight:300" data-reveal="up" data-delay="2">We handle the full stack of your digital presence — from AI intelligence to pixel-perfect UI — so nothing falls through the cracks.</p>
+  </div>
+</section>
+
+<!-- SVC 1: AI AUTOMATION -->
+<section class="svc-section" id="ai">
+  <div class="container">
+    <div class="svc-grid">
+      <div class="svc-content">
+        <div class="svc-num">Service 01</div>
+        <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">AI Automation</span></div>
+        <h2 class="svc-title" data-reveal="up" data-delay="1">Make your business<br><span>think for itself</span></h2>
+        <p class="svc-desc" data-reveal="up" data-delay="2">We build AI workflows that eliminate repetitive work, surface insights automatically, and let your team focus on high-value tasks. From simple automations to complex multi-agent systems.</p>
+        <div class="svc-features" data-reveal="up" data-delay="3">
+          <div class="svc-feat"><div class="svc-feat-icon">🤖</div><div><div class="svc-feat-title">Custom AI Agents</div><div class="svc-feat-desc">Autonomous agents that complete multi-step tasks without human intervention.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">📧</div><div><div class="svc-feat-title">Smart Email & CRM Automation</div><div class="svc-feat-desc">Personalised outreach and follow-up sequences powered by LLMs.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">📊</div><div><div class="svc-feat-title">Data Processing Pipelines</div><div class="svc-feat-desc">Automated data extraction, transformation, and reporting at scale.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">💬</div><div><div class="svc-feat-title">AI Chatbots & Assistants</div><div class="svc-feat-desc">Trained on your data, embedded in your product or website.</div></div></div>
+        </div>
+        <div class="svc-tags" data-reveal="up" data-delay="4">
+          <span class="tag">OpenAI API</span><span class="tag">LangChain</span><span class="tag">n8n</span>
+          <span class="tag">Zapier</span><span class="tag">Python</span><span class="tag">RAG</span>
+        </div>
+      </div>
+      <div class="svc-visual-box" data-reveal="right">
+        <div class="svc-vbg" style="background:linear-gradient(135deg,#040d1a,#071628,#0a2040)"></div>
+        <span class="svc-icon-big">🤖</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SVC 2: DESIGN -->
+<section class="svc-section" id="design">
+  <div class="container">
+    <div class="svc-grid">
+      <div class="svc-visual-box" data-reveal="left">
+        <div class="svc-vbg" style="background:linear-gradient(135deg,#0a0414,#120820,#1a0a30)"></div>
+        <span class="svc-icon-big">🎨</span>
+      </div>
+      <div class="svc-content">
+        <div class="svc-num">Service 02</div>
+        <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">UI/UX Design</span></div>
+        <h2 class="svc-title" data-reveal="up" data-delay="1">Interfaces people<br><span>can't stop using</span></h2>
+        <p class="svc-desc" data-reveal="up" data-delay="2">Design grounded in user research and behavioral science. We don't decorate — we architect how people think about your product, then build an experience that makes it inevitable to use.</p>
+        <div class="svc-features" data-reveal="up" data-delay="3">
+          <div class="svc-feat"><div class="svc-feat-icon">🔍</div><div><div class="svc-feat-title">User Research & Testing</div><div class="svc-feat-desc">Interviews, usability testing, and behavioral analysis before a pixel is placed.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">📱</div><div><div class="svc-feat-title">Product & App Design</div><div class="svc-feat-desc">Full-fidelity Figma designs for web apps, mobile apps, and dashboards.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">🔮</div><div><div class="svc-feat-title">Design Systems</div><div class="svc-feat-desc">Scalable component libraries with tokens, docs, and Storybook integration.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">✨</div><div><div class="svc-feat-title">Motion & Interaction Design</div><div class="svc-feat-desc">Microinteractions and transitions that make products feel alive and premium.</div></div></div>
+        </div>
+        <div class="svc-tags" data-reveal="up" data-delay="4">
+          <span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">Framer</span>
+          <span class="tag">Storybook</span><span class="tag">Accessibility</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SVC 3: WEB DEV -->
+<section class="svc-section" id="dev">
+  <div class="container">
+    <div class="svc-grid">
+      <div class="svc-content">
+        <div class="svc-num">Service 03</div>
+        <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Web Development</span></div>
+        <h2 class="svc-title" data-reveal="up" data-delay="1">Engineering that<br><span>converts and scales</span></h2>
+        <p class="svc-desc" data-reveal="up" data-delay="2">Production-grade web applications on modern, proven stacks. We build for performance, accessibility, and maintainability — not just to ship and disappear.</p>
+        <div class="svc-features" data-reveal="up" data-delay="3">
+          <div class="svc-feat"><div class="svc-feat-icon">⚡</div><div><div class="svc-feat-title">Next.js Web Applications</div><div class="svc-feat-desc">SSR, ISR, and edge-optimised apps that score 100 on Core Web Vitals.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">🛒</div><div><div class="svc-feat-title">E-Commerce Platforms</div><div class="svc-feat-desc">Custom storefronts built on Shopify, Medusa, or fully bespoke.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">📊</div><div><div class="svc-feat-title">SaaS Dashboards</div><div class="svc-feat-desc">Complex data visualisation and real-time product interfaces.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">🔐</div><div><div class="svc-feat-title">Auth, Payments & Backend</div><div class="svc-feat-desc">Full-stack development including API design, databases, and integrations.</div></div></div>
+        </div>
+        <div class="svc-tags" data-reveal="up" data-delay="4">
+          <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
+          <span class="tag">Supabase</span><span class="tag">Tailwind</span><span class="tag">Vercel</span>
+        </div>
+      </div>
+      <div class="svc-visual-box" data-reveal="right">
+        <div class="svc-vbg" style="background:linear-gradient(135deg,#040a14,#071420,#0a1a30)"></div>
+        <span class="svc-icon-big">⚡</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SVC 4: STRATEGY -->
+<section class="svc-section" id="strategy" style="border-bottom:none">
+  <div class="container">
+    <div class="svc-grid">
+      <div class="svc-visual-box" data-reveal="left">
+        <div class="svc-vbg" style="background:linear-gradient(135deg,#0a0a04,#14140a,#1e1a06)"></div>
+        <span class="svc-icon-big">🧠</span>
+      </div>
+      <div class="svc-content">
+        <div class="svc-num">Service 04</div>
+        <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">AI Product Strategy</span></div>
+        <h2 class="svc-title" data-reveal="up" data-delay="1">Find the 10× AI<br><span>opportunity in your product</span></h2>
+        <p class="svc-desc" data-reveal="up" data-delay="2">Most companies add AI features randomly. We help you identify exactly where AI creates maximum leverage — then prototype, validate, and ship it fast before your competitors catch up.</p>
+        <div class="svc-features" data-reveal="up" data-delay="3">
+          <div class="svc-feat"><div class="svc-feat-icon">🗺</div><div><div class="svc-feat-title">AI Opportunity Mapping</div><div class="svc-feat-desc">We audit your product and identify the highest-ROI AI integrations.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">🧪</div><div><div class="svc-feat-title">Rapid AI Prototyping</div><div class="svc-feat-desc">Working prototypes in days, not months — tested with real users before building.</div></div></div>
+          <div class="svc-feat"><div class="svc-feat-icon">📈</div><div><div class="svc-feat-title">LLM Integration Strategy</div><div class="svc-feat-desc">Which model, how to fine-tune, and how to keep costs under control at scale.</div></div></div>
+        </div>
+        <div style="margin-top:32px" data-reveal="up" data-delay="4">
+          <a href="contact.html" class="btn btn-lime btn-sm">Book a Strategy Call <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div class="process-mini">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">How We Work</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Four steps.<br><em>Zero guesswork.</em></h2>
+    <div class="pm-grid">
+      <div class="pm-step" data-reveal="up" data-delay="1"><div class="pm-num">01</div><div class="pm-icon">🔍</div><div class="pm-title">Discover</div><div class="pm-desc">Deep dive into your business, users, and goals. We map every friction point before touching any tool.</div></div>
+      <div class="pm-step" data-reveal="up" data-delay="2"><div class="pm-num">02</div><div class="pm-icon">📐</div><div class="pm-title">Design</div><div class="pm-desc">Wireframes, prototypes, and high-fidelity designs iterated rapidly with your team until every interaction feels inevitable.</div></div>
+      <div class="pm-step" data-reveal="up" data-delay="3"><div class="pm-num">03</div><div class="pm-icon">🛠</div><div class="pm-title">Build</div><div class="pm-desc">Precision engineering with weekly demos. You're never left wondering — we build in the open.</div></div>
+      <div class="pm-step" data-reveal="up" data-delay="4"><div class="pm-num">04</div><div class="pm-icon">🚀</div><div class="pm-title">Launch & Grow</div><div class="pm-desc">Deploy with confidence. Post-launch, we monitor, optimise, and evolve continuously.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH -->
+<section class="section" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="eyebrow" data-reveal="up"><div class="eyebrow-dash"></div><span class="eyebrow-text">Our Stack</span></div>
+    <h2 class="h2" data-reveal="up" data-delay="1">Tools we <em>master</em></h2>
+    <div class="tech-grid" data-reveal="up" data-delay="2">
+      <div class="tech-item"><div class="tech-item-icon">⚛️</div><div class="tech-item-name">React</div></div>
+      <div class="tech-item"><div class="tech-item-icon">▲</div><div class="tech-item-name">Next.js</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🔷</div><div class="tech-item-name">TypeScript</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🎨</div><div class="tech-item-name">Figma</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🤖</div><div class="tech-item-name">OpenAI</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🦜</div><div class="tech-item-name">LangChain</div></div>
+      <div class="tech-item"><div class="tech-item-icon">⚡</div><div class="tech-item-name">Supabase</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🔗</div><div class="tech-item-name">n8n</div></div>
+      <div class="tech-item"><div class="tech-item-icon">💨</div><div class="tech-item-name">Tailwind</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🐍</div><div class="tech-item-name">Python</div></div>
+      <div class="tech-item"><div class="tech-item-icon">💳</div><div class="tech-item-name">Stripe</div></div>
+      <div class="tech-item"><div class="tech-item-icon">🚀</div><div class="tech-item-name">Vercel</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="nav-logomark"></div>WebStarzer</a><p>AI automation and UI/UX design agency.</p><div class="footer-socials"><a href="#" class="social-icon">𝕏</a><a href="#" class="social-icon">in</a><a href="mailto:harsukhman5678@gmail.com" class="social-icon">✉</a></div></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="#ai">AI Automation</a></li><li><a href="#design">UI/UX Design</a></li><li><a href="#dev">Web Dev</a></li><li><a href="#strategy">AI Strategy</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:harsukhman5678@gmail.com">hello@webstarzer.com</a></li><li><a href="#" data-book-call>Book a Call</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 <span>WebStarzer</span>.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>
